@@ -61,7 +61,7 @@
             doc &&
             doc.set({
               ...JSON.parse(json),
-              actualizado: firebase.firestore.FieldValue.serverTimestamp(),
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
             }),
         )
         .catch((e) => {

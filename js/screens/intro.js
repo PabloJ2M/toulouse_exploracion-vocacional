@@ -148,7 +148,7 @@ function pick() {
         rs.textContent = 'Toca otra vez para borrar';
         return;
       }
-      Object.assign(S, { w: {}, log: [], post: 0, resultado: null, id: newId() });
+      Object.assign(S, { w: {}, log: [], post: 0, results: null, id: newId() });
       $('#log').innerHTML = '<p>Aún no hay elecciones.</p>';
       bars();
       hist.splice(0, hist.length, welcome, pick);
