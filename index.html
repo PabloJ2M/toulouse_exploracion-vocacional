@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Semana de prueba</title>
+    <meta
+      name="claude:search"
+      content="Juego de orientación vocacional en el que se vive una semana dentro de un equipo, de lunes a sábado. Las elecciones forman un perfil de intereses. Funciona en celular y computadora."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="stylesheet" href="css/screens.css" />
+  </head>
+  <body>
+    <div id="wrap">
+      <nav id="side">
+        <h2>Semana de prueba</h2>
+        <ol id="days">
+          <li>Lunes: llegas</li>
+          <li>Martes: te apuntas</li>
+          <li>Miércoles: recorres</li>
+          <li>Jueves: te piden ayuda</li>
+          <li>Viernes: lideras</li>
+          <li>Sábado: el resultado</li>
+        </ol>
+      </nav>
+      <div id="phone">
+        <div class="layer" id="far"></div>
+        <div class="layer" id="mid"></div>
+        <div class="layer" id="near"></div>
+        <div id="hero"></div>
+        <div id="ui"></div>
+        <div id="hud">
+          <button id="back" aria-label="Atrás" hidden>
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg></button
+          ><span id="lvl">SEMANA DE PRUEBA</span>
+          <div id="prog"><i></i></div>
+          <button id="labBtn" aria-pressed="false">Investigadora</button>
+        </div>
+      </div>
+      <aside id="lab" aria-label="Modo investigadora">
+        <h3>Modo investigadora</h3>
+        <p class="sub">
+          Barra de color: interés. Línea oscura: autoeficacia percibida. Promedio de las
+          experiencias jugadas.
+        </p>
+        <div id="bars"></div>
+        <div id="fam"></div>
+        <h3 style="margin-top: 16px">Evidencia registrada</h3>
+        <div id="log"><p>Aún no hay elecciones.</p></div>
+      </aside>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/content.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/panel.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/screens/intro.js"></script>
+    <script src="js/screens/week.js"></script>
+    <script src="js/screens/result.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
