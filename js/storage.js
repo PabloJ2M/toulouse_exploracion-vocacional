@@ -3,10 +3,10 @@
    1) Pega tu configuración web en js/config.js.
    2) Habilita Authentication > Anónimo y crea la base Firestore.
    3) Publica estas reglas:
-      match /usuarios/{uid}/sesiones/{id} {
-        allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /usuarios/{uid} {
+        allow create, update: if request.auth != null && request.auth.uid == uid;
       }
-   El nombre nunca se envía y nada sale sin el consentimiento (ok2). */
+   Se guarda un registro por usuario (ver js/record.js) y nada sale sin el consentimiento (ok2). */
 (() => {
   const KEY = 'semana-prueba:v1';
   const SDK = 'https://cdn.jsdelivr.net/npm/firebase@10.14.1/';
@@ -19,7 +19,8 @@
       document.head.append(s);
     });
 
-  let col = null;
+  let doc = null;
+  let last = '';
   const ready = !FIREBASE_CONFIG
     ? Promise.resolve()
     : (async () => {
@@ -30,7 +31,7 @@
         ]);
         firebase.initializeApp(FIREBASE_CONFIG);
         const { user } = await firebase.auth().signInAnonymously();
-        col = firebase.firestore().collection('usuarios').doc(user.uid).collection('sesiones');
+        doc = firebase.firestore().collection('usuarios').doc(user.uid);
       })().catch((e) => console.warn('Firebase no disponible', e));
 
   window.Data = {
@@ -51,16 +52,22 @@
         localStorage.setItem(KEY, JSON.stringify(state));
       } catch {}
       if (!FIREBASE_CONFIG || !state.ok2) return;
-      const { name, ...anon } = JSON.parse(JSON.stringify(state));
+      const json = JSON.stringify(buildRecord(state));
+      if (json === last) return;
+      last = json;
       ready
         .then(
           () =>
-            col &&
-            col
-              .doc(anon.id)
-              .set({ ...anon, actualizado: firebase.firestore.FieldValue.serverTimestamp() }),
+            doc &&
+            doc.set({
+              ...JSON.parse(json),
+              actualizado: firebase.firestore.FieldValue.serverTimestamp(),
+            }),
         )
-        .catch((e) => console.warn('No se pudo sincronizar', e));
+        .catch((e) => {
+          last = '';
+          console.warn('No se pudo sincronizar', e);
+        });
     },
   };
 })();

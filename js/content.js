@@ -1,3 +1,8 @@
+const AVATAR = {
+  hair: ['Corto', 'Largo', 'Rizado', 'Moño'],
+  top: ['Polo', 'Hoodie', 'Camisa'],
+  acc: ['Ninguno', 'Mochila', 'Audífonos', 'Gorra'],
+};
 const D = {
   H: {
     n: 'Construir',

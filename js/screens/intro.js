@@ -22,8 +22,8 @@ function consent() {
     view.html = `<div class="full"><h1 style="font-size:28px">Antes de empezar</h1><p class="lead">Dos datos para cuidar tu información.</p>
  <div class="field"><b>¿Cuántos años tienes?</b><div class="opts">${['13–14', '15–16', '17', '18 o más'].map((a) => `<button class="pill ${S.age === a ? 'on' : ''}" data-a="${a}">${a}</button>`).join('')}</div></div>
  ${minor ? `<label class="chk"><input type="checkbox" id="c1" ${S.ok1 ? 'checked' : ''}>Mi madre, padre o apoderado sabe que estoy jugando y está de acuerdo.</label>` : ''}
- <label class="chk"><input type="checkbox" id="c2" ${S.ok2 ? 'checked' : ''}>Acepto que mis respuestas se usen, sin mi nombre, para mejorar esta herramienta.</label>
- <p style="font-size:11px;color:#6B7A90">Prototipo en prueba: tus respuestas y tu personaje se guardan en nuestra base de datos, sin tu nombre.</p><button class="btn" id="go" ${ok ? '' : 'disabled'}>Seguir</button></div>`;
+ <label class="chk"><input type="checkbox" id="c2" ${S.ok2 ? 'checked' : ''}>Acepto que mi nombre y mis resultados se guarden para mejorar esta herramienta.</label>
+ <p style="font-size:11px;color:#6B7A90">Prototipo en prueba: guardamos tu nombre, tu edad, tu personaje y tus resultados en nuestra base de datos.</p><button class="btn" id="go" ${ok ? '' : 'disabled'}>Seguir</button></div>`;
     ui.querySelectorAll('[data-a]').forEach(
       (b) =>
         (b.onclick = () => {
@@ -87,9 +87,9 @@ function creator() {
   const draw = () => {
     view.html = `<div class="full" style="padding-top:66px"><div class="av">${avatar('front')}</div>
  <div class="row"><b>Nombre</b><input type="text" id="nm" maxlength="16" placeholder="¿Cómo se llama?" value="${esc(S.name)}"></div>
- <div class="row"><b>Piel</b><div class="opts">${sw('skin', skins)}</div></div><div class="row"><b>Peinado</b><div class="opts">${pl('hair', ['Corto', 'Largo', 'Rizado', 'Moño'])}</div></div>
- <div class="row"><b>Color de pelo</b><div class="opts">${sw('hc', hcs)}</div></div><div class="row"><b>Ropa</b><div class="opts">${pl('top', ['Polo', 'Hoodie', 'Camisa'])}</div></div>
- <div class="row"><b>Color</b><div class="opts">${sw('tc', tcs)}</div></div><div class="row"><b>Accesorio</b><div class="opts">${pl('acc', ['Ninguno', 'Mochila', 'Audífonos', 'Gorra'])}</div></div>
+ <div class="row"><b>Piel</b><div class="opts">${sw('skin', skins)}</div></div><div class="row"><b>Peinado</b><div class="opts">${pl('hair', AVATAR.hair)}</div></div>
+ <div class="row"><b>Color de pelo</b><div class="opts">${sw('hc', hcs)}</div></div><div class="row"><b>Ropa</b><div class="opts">${pl('top', AVATAR.top)}</div></div>
+ <div class="row"><b>Color</b><div class="opts">${sw('tc', tcs)}</div></div><div class="row"><b>Accesorio</b><div class="opts">${pl('acc', AVATAR.acc)}</div></div>
  <div style="margin-top:16px"><button class="btn" id="go">Listo</button></div></div>`;
     ui.querySelectorAll('[data-k]').forEach(
       (b) =>
@@ -148,7 +148,7 @@ function pick() {
         rs.textContent = 'Toca otra vez para borrar';
         return;
       }
-      Object.assign(S, { w: {}, log: [], post: 0, id: newId() });
+      Object.assign(S, { w: {}, log: [], post: 0, resultado: null, id: newId() });
       $('#log').innerHTML = '<p>Aún no hay elecciones.</p>';
       bars();
       hist.splice(0, hist.length, welcome, pick);

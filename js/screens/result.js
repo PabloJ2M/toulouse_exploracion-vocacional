@@ -28,6 +28,7 @@ function bubbles() {
 }
 function result() {
   S.cur = null;
+  S.resultado = summarizeResult();
   scene();
   hero.style.display = 'none';
   hud('TU PERFIL', 100);

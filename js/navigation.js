@@ -31,7 +31,7 @@ function show(fn, push = true) {
     (li, i) => (li.className = fn === welcome ? '' : i === d ? 'on' : i < d ? 'done' : ''),
   );
   if (fn !== welcome)
-    Data.save({ ...S, perfil: Object.fromEntries(K.map((k) => [k, interest(k)])) });
+    Data.save(S);
 }
 const back = () => {
   const cur = hist[hist.length - 1];
