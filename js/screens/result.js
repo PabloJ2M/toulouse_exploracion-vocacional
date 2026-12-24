@@ -9,7 +9,7 @@ function bubbles() {
       [74, 108],
     ],
     r = ranked();
-  return `<svg class="bub" viewBox="0 0 300 300" width="300" height="300">${[5]
+  return `<svg class="bub" viewBox="0 0 300 300" width="300" height="300">${[...Array(6).keys()]
     .map((i) => {
       const [x1, y1] = pos[i],
         [x2, y2] = pos[(i + 1) % 6];

@@ -117,7 +117,7 @@ function stand() {
       say(
         `Este es tu ${S.cur === 'mercado' ? 'puesto' : 'espacio'}. Llévate 4 cosas para armarlo.`,
       ) +
-      `<div class="slots4">${[3]
+      `<div class="slots4">${[...Array(4).keys()]
         .map((i) => {
           const j = w.it[i];
           return `<div class="slot ${j != null ? 'filled' : ''}">${j != null ? icon(x.it[j][2]) : ''}</div>`;
