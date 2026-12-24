@@ -23,7 +23,7 @@ function consent() {
  <div class="field"><b>¿Cuántos años tienes?</b><div class="opts">${['13–14', '15–16', '17', '18 o más'].map((a) => `<button class="pill ${S.age === a ? 'on' : ''}" data-a="${a}">${a}</button>`).join('')}</div></div>
  ${minor ? `<label class="chk"><input type="checkbox" id="c1" ${S.ok1 ? 'checked' : ''}>Mi madre, padre o apoderado sabe que estoy jugando y está de acuerdo.</label>` : ''}
  <label class="chk"><input type="checkbox" id="c2" ${S.ok2 ? 'checked' : ''}>Acepto que mis respuestas se usen, sin mi nombre, para mejorar esta herramienta.</label>
- <p style="font-size:11px;color:#6B7A90">Pantalla simulada. La versión real seguirá la Ley 29733 de protección de datos personales.</p><button class="btn" id="go" ${ok ? '' : 'disabled'}>Seguir</button></div>`;
+ <p style="font-size:11px;color:#6B7A90">Prototipo en prueba: tus respuestas y tu personaje se guardan en nuestra base de datos, sin tu nombre.</p><button class="btn" id="go" ${ok ? '' : 'disabled'}>Seguir</button></div>`;
     ui.querySelectorAll('[data-a]').forEach(
       (b) =>
         (b.onclick = () => {
